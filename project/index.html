@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autism AI Communication & Learning Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="nav-icon">🧩</span>
+                Autism AI Assistant
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-target="features">Features</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-target="profile">Profile</a></li>
+                <li class="nav-item"><a href="#" class="nav-link btn-logout" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+
+        <header class="hero-header" id="homePanel">
+            <h1>Welcome to Your Assistant</h1>
+            <p class="subtitle">A safe space to learn, communicate, and grow.</p>
+        </header>
+
+        <!-- Profile Panel -->
+        <div class="main-panel" id="profilePanel">
+            <h2>My Profile</h2>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <h3 id="profileUsername">Loading...</h3>
+                            <p id="profileEmail">Loading...</p>
+                            <p class="profile-meta">Member since: <span id="profileJoined">...</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Preferences</h3>
+                    <div class="setting-item">
+                        <label class="switch-label">
+                            <span>Sound Effects</span>
+                            <input type="checkbox" id="soundToggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <p class="setting-desc">Play gentle sounds on interaction</p>
+                    </div>
+                    <div class="setting-item">
+                        <label class="switch-label">
+                            <span>High Contrast</span>
+                            <input type="checkbox" id="contrastToggle">
+                            <span class="slider round"></span>
+                        </label>
+                        <p class="setting-desc">Increase visibility of text and borders</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card" data-feature="visual-communication">
+                <div class="feature-icon">🖼️</div>
+                <div class="feature-title">Visual Communication Board</div>
+                <div class="feature-desc">AAC tool for expressing needs and emotions through pictures and symbols</div>
+            </div>
+
+            <div class="feature-card" data-feature="daily-schedule">
+                <div class="feature-icon">📅</div>
+                <div class="feature-title">Visual Daily Schedule</div>
+                <div class="feature-desc">Predictable routines with visual cues to reduce anxiety and support transitions</div>
+            </div>
+
+            <div class="feature-card" data-feature="emotion-learning">
+                <div class="feature-icon">😊</div>
+                <div class="feature-title">Emotion Recognition</div>
+                <div class="feature-desc">Learn to identify and express emotions with interactive exercises</div>
+            </div>
+
+            <div class="feature-card" data-feature="language-builder">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Language Builder</div>
+                <div class="feature-desc">Build sentences and practice communication skills with interactive word games</div>
+            </div>
+
+            <div class="feature-card" data-feature="progress-tracker">
+                <div class="feature-icon">📊</div>
+                <div class="feature-title">Progress Tracker</div>
+                <div class="feature-desc">Monitor learning achievements and celebrate milestones</div>
+            </div>
+
+            <div class="feature-card" data-feature="conversation-coach">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">AI Conversation Coach</div>
+                <div class="feature-desc">Practice social conversations with real-time feedback and tips</div>
+            </div>
+        </div>
+
+
+        <!-- Visual Communication Panel -->
+        <div class="main-panel" id="visual-communication">
+            <h2 style="margin-bottom: var(--space-16);">Visual Communication Board</h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-16);">Select images to build your message</p>
+            
+            <div style="background: var(--color-bg-3); padding: var(--space-16); border-radius: var(--radius-base); margin-bottom: var(--space-16); min-height: 60px;">
+                <strong>Your message:</strong>
+                <div id="messageDisplay" style="margin-top: var(--space-8); font-size: 16px;"></div>
+            </div>
+
+            <div class="visual-board">
+                <div class="visual-card" onclick="addToMessage('I', '👤')">
+                    <div class="visual-icon">👤</div>
+                    <div class="visual-label">I / Me</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('want', '✋')">
+                    <div class="visual-icon">✋</div>
+                    <div class="visual-label">Want</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('need', '❗')">
+                    <div class="visual-icon">❗</div>
+                    <div class="visual-label">Need</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('food', '🍎')">
+                    <div class="visual-icon">🍎</div>
+                    <div class="visual-label">Food</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('drink', '💧')">
+                    <div class="visual-icon">💧</div>
+                    <div class="visual-label">Drink</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('help', '🤝')">
+                    <div class="visual-icon">🤝</div>
+                    <div class="visual-label">Help</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('break', '⏸️')">
+                    <div class="visual-icon">⏸️</div>
+                    <div class="visual-label">Break</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('bathroom', '🚻')">
+                    <div class="visual-icon">🚻</div>
+                    <div class="visual-label">Bathroom</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('happy', '😊')">
+                    <div class="visual-icon">😊</div>
+                    <div class="visual-label">Happy</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('sad', '😢')">
+                    <div class="visual-icon">😢</div>
+                    <div class="visual-label">Sad</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('tired', '😴')">
+                    <div class="visual-icon">😴</div>
+                    <div class="visual-label">Tired</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('play', '⚽')">
+                    <div class="visual-icon">⚽</div>
+                    <div class="visual-label">Play</div>
+                </div>
+                <!-- New cards -->
+                <div class="visual-card" onclick="addToMessage('yes', '✅')">
+                    <div class="visual-icon">✅</div>
+                    <div class="visual-label">Yes</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('no', '❌')">
+                    <div class="visual-icon">❌</div>
+                    <div class="visual-label">No</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('please', '🙏')">
+                    <div class="visual-icon">🙏</div>
+                    <div class="visual-label">Please</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('thank you', '💝')">
+                    <div class="visual-icon">💝</div>
+                    <div class="visual-label">Thank You</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('home', '🏠')">
+                    <div class="visual-icon">🏠</div>
+                    <div class="visual-label">Home</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('school', '🏫')">
+                    <div class="visual-icon">🏫</div>
+                    <div class="visual-label">School</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('music', '🎵')">
+                    <div class="visual-icon">🎵</div>
+                    <div class="visual-label">Music</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('book', '📚')">
+                    <div class="visual-icon">📚</div>
+                    <div class="visual-label">Book</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('outside', '🌳')">
+                    <div class="visual-icon">🌳</div>
+                    <div class="visual-label">Outside</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('quiet', '🤫')">
+                    <div class="visual-icon">🤫</div>
+                    <div class="visual-label">Quiet</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('stop', '🛑')">
+                    <div class="visual-icon">🛑</div>
+                    <div class="visual-label">Stop</div>
+                </div>
+                <div class="visual-card" onclick="addToMessage('go', '🚶')">
+                    <div class="visual-icon">🚶</div>
+                    <div class="visual-label">Go</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: var(--space-12); margin-top: var(--space-16);">
+                <button class="btn" onclick="speakMessage()">🔊 Speak Message</button>
+                <button class="btn btn-secondary" onclick="clearMessage()">Clear</button>
+            </div>
+        </div>
+
+        <!-- Daily Schedule Panel -->
+        <div class="main-panel" id="daily-schedule">
+            <h2 style="margin-bottom: var(--space-16);">Visual Daily Schedule</h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-16);">Your routine for today - check off completed activities</p>
+            
+            <div class="schedule-list" id="scheduleList">
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">☀️</div>
+                    <div class="schedule-time">8:00 AM</div>
+                    <div class="schedule-activity">
+                        <strong>Morning Routine</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Wake up, brush teeth, get dressed</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">🍳</div>
+                    <div class="schedule-time">8:30 AM</div>
+                    <div class="schedule-activity">
+                        <strong>Breakfast</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Eat breakfast with family</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">📚</div>
+                    <div class="schedule-time">9:00 AM</div>
+                    <div class="schedule-activity">
+                        <strong>Learning Time</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">School or learning activities</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">🍪</div>
+                    <div class="schedule-time">10:30 AM</div>
+                    <div class="schedule-activity">
+                        <strong>Snack Time</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Healthy snack and water</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">🍱</div>
+                    <div class="schedule-time">12:00 PM</div>
+                    <div class="schedule-activity">
+                        <strong>Lunch Break</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Eat lunch and rest</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">⚽</div>
+                    <div class="schedule-time">2:00 PM</div>
+                    <div class="schedule-activity">
+                        <strong>Activity Time</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Play, exercise, or hobby</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">📝</div>
+                    <div class="schedule-time">4:00 PM</div>
+                    <div class="schedule-activity">
+                        <strong>Homework/Practice</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Complete homework or practice skills</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">🍽️</div>
+                    <div class="schedule-time">6:00 PM</div>
+                    <div class="schedule-activity">
+                        <strong>Dinner</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Evening meal with family</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">👨‍👩‍👧</div>
+                    <div class="schedule-time">7:00 PM</div>
+                    <div class="schedule-activity">
+                        <strong>Family Time</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Games, stories, or conversation</div>
+                    </div>
+                </div>
+
+                <div class="schedule-item" onclick="toggleScheduleItem(this)">
+                    <div class="schedule-icon">🌙</div>
+                    <div class="schedule-time">8:00 PM</div>
+                    <div class="schedule-activity">
+                        <strong>Bedtime Routine</strong>
+                        <div style="font-size: 13px; color: var(--color-text-secondary);">Bath, story time, sleep</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emotion Learning Panel -->
+        <div class="main-panel" id="emotion-learning">
+            <h2 style="margin-bottom: var(--space-16);">Emotion Recognition & Expression</h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-16);">How are you feeling right now? Select your emotion:</p>
+            
+            <div class="emotion-grid">
+                <div class="emotion-card" onclick="selectEmotion(this, 'Happy', 'I feel happy and content')">
+                    <div class="emotion-emoji">😊</div>
+                    <strong>Happy</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Sad', 'I feel sad or down')">
+                    <div class="emotion-emoji">😢</div>
+                    <strong>Sad</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Angry', 'I feel frustrated or angry')">
+                    <div class="emotion-emoji">😠</div>
+                    <strong>Angry</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Excited', 'I feel excited and energetic')">
+                    <div class="emotion-emoji">🤩</div>
+                    <strong>Excited</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Worried', 'I feel worried or anxious')">
+                    <div class="emotion-emoji">😰</div>
+                    <strong>Worried</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Calm', 'I feel calm and peaceful')">
+                    <div class="emotion-emoji">😌</div>
+                    <strong>Calm</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Tired', 'I feel tired or sleepy')">
+                    <div class="emotion-emoji">😴</div>
+                    <strong>Tired</strong>
+                </div>
+                <div class="emotion-card" onclick="selectEmotion(this, 'Confused', 'I feel confused or unsure')">
+                    <div class="emotion-emoji">😕</div>
+                    <strong>Confused</strong>
+                </div>
+            </div>
+
+            <div id="emotionFeedback" style="margin-top: var(--space-20); padding: var(--space-16); background: var(--color-bg-3); border-radius: var(--radius-base); display: none;">
+                <strong>Understanding this emotion:</strong>
+                <p id="emotionDescription" style="margin-top: var(--space-8);"></p>
+                <p style="margin-top: var(--space-12); font-size: 14px;">
+                    <strong>When you feel this way, you can:</strong>
+                    <ul id="emotionStrategies" style="margin-top: var(--space-8);"></ul>
+                </p>
+            </div>
+        </div>
+
+        <!-- Language Builder Panel -->
+        <div class="main-panel" id="language-builder">
+            <h2 style="margin-bottom: var(--space-16);">Interactive Language Builder</h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-16);">Build sentences by selecting words. Practice creating complete thoughts!</p>
+            
+            <!-- Stats Display -->
+            <div id="languageStats" style="margin-bottom: var(--space-16);"></div>
+            
+            <!-- Exercise Selector -->
+            <div style="display: flex; gap: var(--space-8); margin-bottom: var(--space-16); flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="changeExercise('basic')" title="Beginner">Level 1: Basic</button>
+                <button class="btn btn-secondary" onclick="changeExercise('questions')" title="Beginner">Level 2: Questions</button>
+                <button class="btn btn-secondary" onclick="changeExercise('descriptions')" title="Intermediate">Level 3: Descriptions</button>
+                <button class="btn btn-secondary" onclick="changeExercise('feelings')" title="Intermediate">Level 4: Feelings</button>
+                <button class="btn btn-secondary" onclick="changeExercise('social')" title="Advanced">Level 5: Social</button>
+                <button class="btn btn-secondary" onclick="changeExercise('storytelling')" title="Advanced">Level 6: Stories</button>
+                <button class="btn btn-secondary" onclick="changeExercise('complex')" title="Expert">Level 7: Complex</button>
+            </div>
+
+            <div class="learning-card">
+                <div class="learning-header">
+                    <div class="learning-title">Current Exercise: "I want..." sentences</div>
+                    <div class="badge">Level 1</div>
+                </div>
+                
+                <div class="sentence-builder" id="sentenceBuilder">
+                    <span style="color: var(--color-text-secondary);">Tap words below to build your sentence...</span>
+                </div>
+
+                <strong style="display: block; margin-bottom: var(--space-12);">Word Bank:</strong>
+                <div class="word-bank">
+                    <div class="word-chip" onclick="addWord('I')">I</div>
+                    <div class="word-chip" onclick="addWord('want')">want</div>
+                    <div class="word-chip" onclick="addWord('to')">to</div>
+                    <div class="word-chip" onclick="addWord('play')">play</div>
+                    <div class="word-chip" onclick="addWord('eat')">eat</div>
+                    <div class="word-chip" onclick="addWord('drink')">drink</div>
+                    <div class="word-chip" onclick="addWord('learn')">learn</div>
+                    <div class="word-chip" onclick="addWord('go')">go</div>
+                    <div class="word-chip" onclick="addWord('outside')">outside</div>
+                    <div class="word-chip" onclick="addWord('home')">home</div>
+                    <div class="word-chip" onclick="addWord('water')">water</div>
+                    <div class="word-chip" onclick="addWord('pizza')">pizza</div>
+                    <div class="word-chip" onclick="addWord('sleep')">sleep</div>
+                    <div class="word-chip" onclick="addWord('read')">read</div>
+                </div>
+
+                <div style="display: flex; gap: var(--space-12); margin-top: var(--space-16); flex-wrap: wrap;">
+                    <button class="btn" onclick="checkSentence()">✓ Check Sentence</button>
+                    <button class="btn btn-secondary" onclick="clearSentence()">🗑️ Clear</button>
+                    <button class="btn btn-secondary" onclick="speakSentence()">🔊 Speak</button>
+                    <button class="btn btn-secondary" onclick="showHint()">💡 Hint</button>
+                    <button class="btn btn-secondary" onclick="showExamples()">📚 Examples</button>
+                    <button class="btn btn-secondary" onclick="randomSentence()">🎲 Random</button>
+                </div>
+
+                <div id="sentenceFeedback" style="margin-top: var(--space-16); padding: var(--space-12); border-radius: var(--radius-base); display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Progress Tracker Panel -->
+        <div class="main-panel" id="progress-tracker">
+            <h2 style="margin-bottom: var(--space-16);">Progress & Achievements</h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-20);">Track your learning journey and celebrate your achievements</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="conversationsCount">0</div>
+                    <div class="stat-label">Conversations Practiced</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="conversationsProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value" id="emotionsCount">0</div>
+                    <div class="stat-label">Emotions Identified</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="emotionsProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value" id="messagesCount">0</div>
+                    <div class="stat-label">Messages Created</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="messagesProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-value" id="streakCount">0</div>
+                    <div class="stat-label">Days Streak</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="streakProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: var(--space-24);">
+                <h3 style="margin-bottom: var(--space-16);">Recent Achievements 🏆</h3>
+                
+                <div class="learning-card" style="background: var(--color-bg-3);">
+                    <div style="display: flex; align-items: center; gap: var(--space-16);">
+                        <div style="font-size: 48px;">🌟</div>
+                        <div>
+                            <strong>First Conversation!</strong>
+                            <div style="font-size: 13px; color: var(--color-text-secondary);">Completed your first AI conversation practice</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card" style="background: var(--color-bg-2);">
+                    <div style="display: flex; align-items: center; gap: var(--space-16);">
+                        <div style="font-size: 48px;">💬</div>
+                        <div>
+                            <strong>Communication Master</strong>
+                            <div style="font-size: 13px; color: var(--color-text-secondary);">Created 100+ messages using visual communication</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="learning-card" style="background: var(--color-bg-1);">
+                    <div style="display: flex; align-items: center; gap: var(--space-16);">
+                        <div style="font-size: 48px;">🎯</div>
+                        <div>
+                            <strong>Consistent Learner</strong>
+                            <div style="font-size: 13px; color: var(--color-text-secondary);">Used the app for 7 days in a row</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Conversation Coach Panel -->
+        <div class="main-panel" id="conversation-coach">
+            <h2 style="margin-bottom: var(--space-16);">🎯 AI Conversation Coach</h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--space-24);">Practice social conversations in a safe, supportive environment with real-time feedback</p>
+            
+            <!-- Scenario Selection -->
+            <div id="scenarioSelection">
+                <h3 style="margin-bottom: var(--space-16);">Choose a Conversation Scenario</h3>
+                <div class="scenario-grid">
+                    <div class="scenario-card" onclick="startConversation('greeting')">
+                        <div class="scenario-icon">👋</div>
+                        <div class="scenario-title">Greeting Someone</div>
+                        <div class="scenario-desc">Practice saying hello and starting conversations</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('small-talk')">
+                        <div class="scenario-icon">☕</div>
+                        <div class="scenario-title">Small Talk</div>
+                        <div class="scenario-desc">Casual conversations about weather, hobbies, etc.</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('asking-help')">
+                        <div class="scenario-icon">🙋</div>
+                        <div class="scenario-title">Asking for Help</div>
+                        <div class="scenario-desc">How to politely request assistance</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('making-plans')">
+                        <div class="scenario-icon">📅</div>
+                        <div class="scenario-title">Making Plans</div>
+                        <div class="scenario-desc">Arranging to meet up with friends</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('ending-conversation')">
+                        <div class="scenario-icon">👋</div>
+                        <div class="scenario-title">Ending a Conversation</div>
+                        <div class="scenario-desc">Politely saying goodbye</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('expressing-feelings')">
+                        <div class="scenario-icon">💭</div>
+                        <div class="scenario-title">Expressing Feelings</div>
+                        <div class="scenario-desc">Sharing emotions appropriately</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('saying-thanks')">
+                        <div class="scenario-icon">🙏</div>
+                        <div class="scenario-title">Saying Thank You</div>
+                        <div class="scenario-desc">Expressing gratitude appropriately</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('body-language')">
+                        <div class="scenario-icon">👀</div>
+                        <div class="scenario-title">Understanding Body Language</div>
+                        <div class="scenario-desc">Reading non-verbal social cues</div>
+                    </div>
+                    
+                    <div class="scenario-card" onclick="startConversation('starting-conversation')">
+                        <div class="scenario-icon">💬</div>
+                        <div class="scenario-title">Starting a Conversation</div>
+                        <div class="scenario-desc">Initiating conversations with strangers</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Practice Area -->
+            <div id="conversationPractice" style="display: none;">
+                <div class="coach-header">
+                    <h3 id="currentScenario">Scenario: Greeting Someone</h3>
+                    <button class="btn btn-secondary" onclick="endPractice()">End Practice</button>
+                </div>
+
+                <div class="conversation-area">
+                    <div id="coachMessages" class="chat-container" style="height: 400px;"></div>
+                    
+                    <div class="feedback-box" id="feedbackBox" style="display: none;">
+                        <div class="feedback-icon">💡</div>
+                        <div class="feedback-content" id="feedbackContent"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" id="coachInput" class="form-control" placeholder="Type your response..." onkeypress="if(event.key==='Enter') sendCoachMessage()">
+                        <button class="btn" onclick="sendCoachMessage()">Send</button>
+                        <button class="btn btn-secondary" onclick="getHint()">💡 Hint</button>
+                    </div>
+                </div>
+
+                <div class="coach-stats">
+                    <div class="stat-badge">
+                        <span class="stat-label">Turns:</span>
+                        <span id="turnCount">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-label">Feedback:</span>
+                        <span id="feedbackCount">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal" style="display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;">
+        <div class="modal-content" style="background: white; padding: 30px; border-radius: 12px; width: 90%; max-width: 400px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+            <h2 style="margin-bottom: 20px; text-align: center; color: var(--color-primary);">Welcome! 👋</h2>
+            
+            <div id="loginForm">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Username</label>
+                    <input type="text" id="loginUsername" class="form-control" style="width: 100%; padding: 10px; border: 2px solid var(--color-bg-3); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" style="width: 100%; padding: 10px; border: 2px solid var(--color-bg-3); border-radius: 8px;">
+                </div>
+                <button class="btn" onclick="handleLogin()" style="width: 100%; margin-bottom: 10px;">Log In</button>
+                <p style="text-align: center; font-size: 14px;">
+                    New here? <a href="#" onclick="toggleAuthMode()" style="color: var(--color-primary);">Create an account</a>
+                </p>
+            </div>
+
+            <div id="registerForm" style="display: none;">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Username</label>
+                    <input type="text" id="regUsername" class="form-control" style="width: 100%; padding: 10px; border: 2px solid var(--color-bg-3); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Email (Optional)</label>
+                    <input type="email" id="regEmail" class="form-control" style="width: 100%; padding: 10px; border: 2px solid var(--color-bg-3); border-radius: 8px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Password</label>
+                    <input type="password" id="regPassword" class="form-control" style="width: 100%; padding: 10px; border: 2px solid var(--color-bg-3); border-radius: 8px;">
+                </div>
+                <button class="btn" onclick="handleRegister()" style="width: 100%; margin-bottom: 10px;">Sign Up</button>
+                <p style="text-align: center; font-size: 14px;">
+                    Already have an account? <a href="#" onclick="toggleAuthMode()" style="color: var(--color-primary);">Log in</a>
+                </p>
+            </div>
+            <div id="authError" style="color: #e74c3c; text-align: center; margin-top: 10px; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript modules -->
+    <script src="advanced-modules.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
